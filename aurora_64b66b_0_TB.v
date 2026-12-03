@@ -401,9 +401,13 @@ aurora_64b66b_0_exdes aurora_example_2_i
         $display("### TLAST TESTI TB'si calisiyor (bu satiri goruyorsaniz yeni TB yuklu)");
         forever begin
            #20000;
-           $display("[durum] @%0t  pma_init=%b reset_tx=%b reset_rx=%b | DUT1: tx_lane_up=%b tx_ch_up=%b | DUT2: rx_lane_up=%b rx_ch_up=%b",
-                    $time, pma_init_r, reset_tx, reset_rx,
-                    tx_lane_up_1_i, tx_channel_up_1_i, rx_lane_up_2_i, rx_channel_up_2_i);
+           $display("[durum] @%0t  pma_init=%b rst_tx=%b rst_rx=%b", $time, pma_init_r, reset_tx, reset_rx);
+           $display("        DUT1(TAY)   : pll_lock=%b gt_reset=%b tx_sys_rst=%b tx_lane_up=%b tx_ch_up=%b | rx_lane_up=%b rx_ch_up=%b",
+                    aurora_example_1_i.gt_pll_lock_i, aurora_example_1_i.gt_reset_i, aurora_example_1_i.tx_system_reset_i,
+                    tx_lane_up_1_i, tx_channel_up_1_i, rx_lane_up_1_i, rx_channel_up_1_i);
+           $display("        DUT2(SIFPGA): pll_lock=%b gt_reset=%b rx_sys_rst=%b rx_lane_up=%b rx_ch_up=%b | tx_lane_up=%b tx_ch_up=%b",
+                    aurora_example_2_i.gt_pll_lock_i, aurora_example_2_i.gt_reset_i, aurora_example_2_i.rx_system_reset_i,
+                    rx_lane_up_2_i, rx_channel_up_2_i, tx_lane_up_2_i, tx_channel_up_2_i);
         end
      end
 
