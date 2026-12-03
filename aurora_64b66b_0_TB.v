@@ -397,11 +397,12 @@ aurora_64b66b_0_exdes aurora_example_2_i
      //---------------- Durum mesaji (her 20 us'de bir) ----------------
      // Simulasyonun ilerledigini ve link'in hangi asamada oldugunu gosterir.
      initial begin
+        $timeformat(-9, 0, " ns", 0);   // tum %t ciktilari ns cinsinden
         $display("### TLAST TESTI TB'si calisiyor (bu satiri goruyorsaniz yeni TB yuklu)");
         forever begin
            #20000;
-           $display("[durum] @%0t ns  pma_init=%b reset_tx=%b reset_rx=%b | DUT1: tx_lane_up=%b tx_ch_up=%b | DUT2: rx_lane_up=%b rx_ch_up=%b",
-                    $time/1000, pma_init_r, reset_tx, reset_rx,
+           $display("[durum] @%0t  pma_init=%b reset_tx=%b reset_rx=%b | DUT1: tx_lane_up=%b tx_ch_up=%b | DUT2: rx_lane_up=%b rx_ch_up=%b",
+                    $time, pma_init_r, reset_tx, reset_rx,
                     tx_lane_up_1_i, tx_channel_up_1_i, rx_lane_up_2_i, rx_channel_up_2_i);
         end
      end
